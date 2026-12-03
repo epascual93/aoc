@@ -4,7 +4,7 @@ using namespace std;
 typedef pair<int,int> ii;
 
 int main(){
-    freopen("in01a.txt", "r", stdin);
+    freopen("in01.txt", "r", stdin);
 
     map<int,int> m;
     int x;
