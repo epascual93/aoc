@@ -25,6 +25,14 @@ void bfs(int nod, int D[4000]){
     }
 }
 
+ii getCords(int idx){
+    ii res;
+    int D1 = dis[0][idx], D2 = dis[1][idx];
+    res.second = (D1+D2-40)/2;
+    res.first = D1 - res.second;
+    return res;
+}
+
 int main(){
     freopen("in06.txt", "r", stdin);
 
@@ -67,24 +75,23 @@ int main(){
 
     vector<int> poi = {1,2,3,2026, corners[0], corners[1], corners[2], corners[3]};
 
-    for (int x : poi){
-        cout << "Dists for " << x <<  " are: " << dis[0][x] << " " << dis[1][x] << " " << dis[2][x] << " " << dis[3][x] << "\n";
+    vector<ii> coords = {getCords(1), getCords(2), getCords(3), getCords(2026)};
+    for (int i=0; i < 4; i++){
+        cout << "Normal Cords are " << coords[i].first << " " << coords[i].second << "\n";
     }
+
+    double A = 0, C = (9.0-5.0*A)/-9.0, K1 = 56 - 9.0*A - 4.0*C;
+    double B = 1, D = (24 - 24.0*B)/27.0, K2 = 35.0 - 9.0*B - 4.0*D;
+
+    cout << A << " " << C << " " << K1 << "\n";  
+    cout << B << " " << D << " " << K2 << "\n";
+
+    cout << "Sol is: ";                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+    cout << 14*A + 18*C + K1 << ",";
+    cout << 14*B + 18*D + K2 << "\n";
+
 
     return 0;
 }
 
 
-/*
-
-x1 + y1 = 17
-x2 + y2 = 64
-x3 + y3 = 13
-
-xn + yn = 32
-
-POS LOG (4, 13)
- 
-----
-a + b = 60
-*/
