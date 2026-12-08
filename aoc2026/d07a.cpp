@@ -19,6 +19,9 @@ multimap<int, pair<ii, string> > isFrom;
 
 map<string,int> m;
 
+multimap<pair<string,string>, string> betweenBack;
+int totalBet=0;
+
 ii find(string name, bool &found){
     
     int idx = m[name];
@@ -46,6 +49,18 @@ ii find(string name, bool &found){
             y[idx] = (p1.second + p2.second)/2;
             return ii(x[idx], y[idx]);
         }
+        //Same nodes but with different name
+        //for (auto it2 = betweenBack.lower_bound(it->second); it2 != betweenBack.upper_bound(it->second); it2++){
+        //    bool f1;
+        //    ii p3 = find(it2->second, f1);
+        //    if (f1) {
+        //        found = true;
+        //        det[idx] = true;
+        //        x[idx] = p3.first;
+        //        y[idx] = p3.second;
+        //        return p3;
+        //    }
+        //}
     }
 
     for (auto it = isFrom.lower_bound(idx); it != isFrom.upper_bound(idx); it++){
@@ -81,6 +96,8 @@ ii find(string name, bool &found){
     return ii(0,0);
 }
 
+
+
 int main(){
     freopen("in07.txt", "r", stdin);
 
@@ -103,7 +120,13 @@ int main(){
             sscanf(s.c_str() + isBetween + 10, "%s and %s", cad2, cad3);
             if (m.find(cad2) == m.end()) m[cad2] = m.size() + 1;
             if (m.find(cad3) == m.end()) m[cad3] = m.size() + 1;
-            isBet.insert(make_pair(idx1,pss(cad2, cad3)));
+            
+            
+            string s2 = cad2, s3 = cad3; if (s2 > s3) swap(s2,s3);
+            betweenBack.insert(make_pair(pss(s2, s3), cad1));
+            totalBet++;
+            
+            isBet.insert(make_pair(idx1,pss(s2, s3)));
 
             int idx2 = m[cad2];
             int idx3 = m[cad3];
@@ -131,7 +154,7 @@ int main(){
 
     vis.clear();
     ii sol2 = find("X", f);
-    cout << sol2.first << "," << sol2.second << "\n";
+    cout << "!  " << sol2.first << "," << sol2.second << "\n";
 
     return 0;
 }
